@@ -1,0 +1,234 @@
+@import "tailwindcss";
+@import "@fontsource-variable/albert-sans";
+
+/* Colours come from content/site.ts (set on <html> in app/layout.tsx). */
+@theme inline {
+  --color-paper: var(--c-paper);
+  --color-surface: var(--c-surface);
+  --color-ink: var(--c-ink);
+  --color-muted: var(--c-muted);
+  --color-accent: var(--c-accent);
+  --color-line: var(--c-line);
+  --font-sans: "Albert Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--c-paper);
+  color: var(--c-ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--c-accent);
+  color: var(--c-ink);
+}
+
+@layer components {
+/* Shared page width: equal left and right edges everywhere. */
+.wrap {
+  width: 100%;
+  max-width: 82rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+/* Visible keyboard focus. */
+:focus-visible {
+  outline: 3px solid var(--c-ink);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.on-dark :focus-visible {
+  outline-color: var(--c-accent);
+}
+
+/* Buttons: step up on hover, press on click. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.4rem;
+  border-radius: 999px;
+  font-weight: 560;
+  font-size: 1rem;
+  line-height: 1.2;
+  transition:
+    transform 180ms var(--ease-out-soft),
+    background-color 180ms ease,
+    box-shadow 180ms ease,
+    color 180ms ease;
+  will-change: transform;
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+.btn:active {
+  transform: translateY(0) scale(0.97);
+  transition-duration: 80ms;
+}
+.btn-primary {
+  background: var(--c-accent);
+  color: var(--c-ink);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
+}
+.btn-primary:hover {
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / 0.08),
+    0 8px 20px -10px rgb(0 0 0 / 0.45);
+}
+.btn-secondary {
+  background: transparent;
+  color: currentColor;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+.btn-secondary:hover {
+  background: rgb(127 127 127 / 0.08);
+}
+
+/* Text links: underline draws in. */
+.link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1.5px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 260ms var(--ease-out-soft);
+  padding-bottom: 2px;
+}
+.link-draw:hover,
+.link-draw:focus-visible {
+  background-size: 100% 1.5px;
+}
+
+/* Linked cards lift 2px; their photo zooms slightly inside its frame. */
+.card-link {
+  transition:
+    transform 220ms var(--ease-out-soft),
+    box-shadow 220ms ease;
+}
+.card-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px -24px rgb(0 0 0 / 0.35);
+}
+.zoom-frame {
+  overflow: hidden;
+}
+.zoom-frame img {
+  transition: transform 600ms var(--ease-out-soft);
+}
+.card-link:hover .zoom-frame img,
+.zoom-frame:hover img {
+  transform: scale(1.03);
+}
+
+/* Printer's crop marks around a picture: a small nod to the trade. */
+.crop-marks {
+  position: relative;
+}
+.crop-marks::before,
+.crop-marks::after {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  pointer-events: none;
+  border-color: var(--c-ink);
+  z-index: 2;
+}
+.crop-marks::before {
+  top: -12px;
+  left: -12px;
+  border-top: 1.5px solid;
+  border-left: 1.5px solid;
+}
+.crop-marks::after {
+  bottom: -12px;
+  right: -12px;
+  border-bottom: 1.5px solid;
+  border-right: 1.5px solid;
+}
+
+/* Hero entrance: once, on load. */
+@keyframes enter-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes enter-photo {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 14% 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+.enter {
+  animation: enter-up 700ms var(--ease-out-soft) both;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+.enter-photo {
+  animation: enter-photo 900ms var(--ease-out-soft) both;
+  animation-delay: 150ms;
+}
+
+/* The logo turns a little on hover, like its recycling arrows. */
+.logo-mark {
+  transition: transform 420ms var(--ease-out-soft);
+}
+.logo:hover .logo-mark {
+  transform: rotate(-12deg);
+}
+
+/* WhatsApp button gently answers the pointer. */
+.wa-float {
+  transition: transform 200ms var(--ease-out-soft), box-shadow 200ms ease;
+}
+.wa-float:hover {
+  transform: translateY(-3px) scale(1.04);
+}
+.wa-float:active {
+  transform: scale(0.96);
+}
+
+}
+
+/* Respect people who prefer less motion: everything rests, nothing hides. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .btn:hover,
+  .card-link:hover,
+  .wa-float:hover {
+    transform: none;
+  }
+  .card-link:hover .zoom-frame img,
+  .zoom-frame:hover img {
+    transform: none;
+  }
+}
