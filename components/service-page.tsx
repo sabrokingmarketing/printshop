@@ -1,22 +1,7 @@
 import Image from "next/image";
 import { mailLink, site, whatsappLink, type ServiceKey } from "@/content/site";
 import { CloseBlock, VisitBlock } from "./blocks";
-
-const gallery: Record<ServiceKey, { src: string; alt: string }[]> = {
-  printing: [
-    { src: "/photos/binding-machine.jpg", alt: "A comb binding machine with a bound document" },
-    { src: "/photos/laminating.jpg", alt: "Laminating film running through a laminating machine" },
-    { src: "/photos/press-operator.jpg", alt: "A gloved hand at the controls of a printing press" },
-  ],
-  cartridges: [
-    { src: "/photos/toner-black.jpg", alt: "A black laser toner cartridge" },
-    { src: "/photos/large-format-printer.jpg", alt: "A large-format printer with rolls of paper" },
-  ],
-  stationery: [
-    { src: "/photos/fountain-pen.jpg", alt: "A fountain pen writing on lined paper" },
-    { src: "/photos/binding-machine.jpg", alt: "A comb binding machine with a bound document" },
-  ],
-};
+import { ServiceGrid } from "./service-grid";
 
 export function ServicePage({ service }: { service: ServiceKey }) {
   const s = site.services[service];
@@ -74,29 +59,24 @@ export function ServicePage({ service }: { service: ServiceKey }) {
 
       {/* WHAT WE DO */}
       <section aria-labelledby="items-title" className="border-t border-line bg-surface py-20 md:py-28">
-        <div className="wrap grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <h2 id="items-title" className="text-[clamp(2rem,4vw,3.2rem)] font-[480] leading-[1.02] tracking-[-0.035em]">
-              What you can get at the shop
-            </h2>
-            <p className="mt-6 text-lg text-muted">{s.priceListNote}</p>
-            <div className="mt-8 hidden gap-4 lg:grid">
-              {gallery[service].slice(0, 2).map((g) => (
-                <div key={g.src} className="zoom-frame relative aspect-[4/3] rounded-xl bg-paper">
-                  <Image src={g.src} alt={g.alt} fill sizes="30vw" className="object-cover" />
-                </div>
-              ))}
+        <div className="wrap">
+          <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div className="max-w-2xl">
+              <p className="text-sm font-[600] uppercase tracking-[0.14em] text-muted">
+                {s.items.length} services
+              </p>
+              <h2 id="items-title" className="mt-4 text-[clamp(2rem,4vw,3.2rem)] font-[480] leading-[1.02] tracking-[-0.035em]">
+                What you can get at the shop
+              </h2>
             </div>
+            <p className="max-w-md text-lg text-muted [text-wrap:balance] md:text-right">{s.priceListNote}</p>
           </div>
-          <ul className="grid content-start gap-4 sm:grid-cols-2 lg:col-span-8">
-            {s.items.map((item, i) => (
-              <li key={item.name} className="flex flex-col gap-3 rounded-2xl border border-line bg-white p-7">
-                <span className="text-sm font-[600] tabular-nums text-muted">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="text-xl font-[580] tracking-[-0.015em]">{item.name}</h3>
-                <p className="text-muted">{item.text}</p>
-              </li>
-            ))}
-          </ul>
+          <ServiceGrid
+            items={s.items}
+            ctaHref={whatsappLink(`Hi The Cartridge Shop, I'm looking for help with ${s.name.toLowerCase()}:`)}
+            ctaLabel="WhatsApp us and ask"
+            ctaExternal
+          />
         </div>
       </section>
 
